@@ -98,7 +98,7 @@ with pytest.raises(ValueError):
 python3 -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing
 ```
 
-`tests_hypothesis/test_properties.py` файлд **13 шинж чанар, 5 өөр төрөл** бичсэн:
+`tests_hypothesis/test_properties.py` файлд **12 шинж чанар (`@given`), 5 өөр төрөл** + 1 жишээн тест (#11) бичсэн:
 
 | # | Шинж чанар | Төрөл |
 |---|---|---|
@@ -112,7 +112,7 @@ python3 -m pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-mis
 | 8 | Зөрчилтэй бол `scholarship` = 0 | Инвариант |
 | 9 | Голч өсөхөд тэтгэлэг буурахгүй | Монотон |
 | 10 | gpa 0–4 гадуур эсвэл credits < 0 → `ValueError` | Алдааны гэрээ |
-| 11 | `gpa([])` → `ValueError` | Алдааны гэрээ |
+| 11 | `gpa([])` → `ValueError` | Алдааны гэрээ (жишээн тест — `@given`-гүй, хоосон жагсаалт ганцхан тохиолдол) |
 | 12 | Бүх хэсэг муждаа байвал `total_score` ∈ [0, 100] | Муж |
 | 13 | `total_score`-ийн нэг хэсгийг **−5..60** (спецификациас өргөн) мужаас авч, муж дотор бол 0–100, гадуур бол `ValueError` | Алдааны гэрээ |
 
