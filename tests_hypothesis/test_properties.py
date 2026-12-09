@@ -2,7 +2,7 @@
 
 Шинж чанар бүрийн төрлийг [ТӨРӨЛ] гэж тэмдэглэв.
 """
-from hypothesis import given, assume, strategies as st
+from hypothesis import given, assume, example, strategies as st
 import pytest
 
 import calc
@@ -113,13 +113,14 @@ def test_total_score_in_range(att, lab, quiz1, quiz2, exam):
     assert 0 <= calc.total_score(att, lab, quiz1, quiz2, exam) <= 100
 
 
-# 13. [АЛДААНЫ ГЭРЭЭ] total_score — нэг хэсгийг спецификациас ӨРГӨН мужаар
-#     (-5..60) үүсгэж, бусдыг хүчинтэй байлгана. Муж дотор бол 0-100,
+# 13. [АЛДААНЫ ГЭРЭЭ] total_score — ирц/сорил/шалгалтын нэг хэсгийг спецификациас
+#     ӨРГӨН мужаар (-5..60) үүсгэж, бусдыг 0 байлгана. Муж дотор бол 0-100,
 #     гадуур бол ValueError.
 FIELDS = {"att": 10, "lab": 40, "quiz1": 10, "quiz2": 10, "exam": 30}
 
 
-@given(field=st.sampled_from(sorted(FIELDS)), value=st.integers(min_value=-5, max_value=60))
+@given(field=st.sampled_from(["att", "quiz1", "quiz2", "exam"]),
+       value=st.integers(min_value=-5, max_value=60))
 def test_total_score_field_contract(field, value):
     args = {name: 0 for name in FIELDS}
     args[field] = value
@@ -128,3 +129,16 @@ def test_total_score_field_contract(field, value):
     else:
         with pytest.raises(ValueError):
             calc.total_score(**args)
+
+
+# 14. [АЛДААНЫ ГЭРЭЭ] total_score — лабыг спецификациас ӨРГӨН мужаар (-5..60)
+#     үүсгэнэ. 0..40 бол 0-100, гадуур бол ValueError.
+#     @example(-1) нь сөрөг утгын замыг санамсаргүй байдлаас үл хамааран үргэлж шалгана.
+@example(lab=-1)
+@given(lab=st.integers(min_value=-5, max_value=60))
+def test_total_score_lab_contract(lab):
+    if 0 <= lab <= 40:
+        assert 0 <= calc.total_score(0, lab, 0, 0, 0) <= 100
+    else:
+        with pytest.raises(ValueError):
+            calc.total_score(0, lab, 0, 0, 0)
